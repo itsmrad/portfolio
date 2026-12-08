@@ -37,7 +37,7 @@ export const site = {
   tagline: "I build AI products and fast native tools, end to end.",
   /** Rotating mono line under the name. */
   taglines: [
-    "AI/LLM Intern at PlanCover",
+    "AI and LLM Intern at PlanCover",
     "Building Codenaya",
     "Building xflow in Rust",
     "Final-year B.Tech at BPIT",
@@ -51,7 +51,7 @@ export const site = {
     alt: "Anupam in profile, wearing glasses and a white shirt, lit by warm orange light",
   },
   /** The PDF is served from /public at this path. While the file is absent, nothing is rendered. */
-  resume: { pdf: "/Anupam-Das-Resume.pdf", fileName: "Anupam-Das-Resume.pdf", updated: "2026-09" },
+  resume: { pdf: "/Anupam-Das-Resume.pdf", fileName: "Anupam-Das-Resume.pdf", updated: "2026-12" },
   // The site's own repository is deliberately not linked anywhere on the page.
   license: "MIT",
   /**
@@ -62,7 +62,7 @@ export const site = {
   bingVerification: "" as string,
   created: "2026-11-13",
   /** The last content change: sitemap lastmod, dateModified and the visible "updated" line. */
-  updated: "2026-11-16",
+  updated: "2026-12-08",
   /** Cal.com booking page. While empty no "Book a call" action is rendered anywhere. */
   calUrl: "https://cal.com/itsmrad" as string,
 } as const;
@@ -72,9 +72,8 @@ export const seo = {
   title: "Anupam Das — Software & AI Engineer in New Delhi",
   /** 140 to 160 characters. */
   description:
-    "Anupam Das is a software and AI engineer in New Delhi, India. He builds Codenaya, a browser IDE with a coding agent, and xflow, a fast Rust dictation tool.",
-  /** The resume's own summary line. */
-  jobTitle: ["Software Engineer", "AI/LLM Engineer"],
+    "Anupam Das is a software and AI engineer in New Delhi, India. He builds Codenaya, an open-source AI app builder, and xflow, a fast Rust dictation tool.",
+  jobTitle: ["Software Engineer", "AI Engineer"],
   ogTagline: "AI products and fast native tools, built end to end.",
   /** Each one is shown on the page (stack, projects or experience). */
   knowsAbout: [
@@ -112,8 +111,8 @@ export const nav: NavItem[] = [
 
 /** Three short paragraphs. `**bold**` marks the key phrase of each. */
 export const about: string[] = [
-  "I'm Anupam Das, a software and AI engineer in New Delhi, India: an **AI/LLM Intern at PlanCover** and a final-year B.Tech student at BPIT. I like owning a product end to end: the interface, the backend, the release pipeline and the numbers that show it works.",
-  "**Codenaya** is my own product: a browser IDE where a coding agent writes your app file by file, runs it in a cloud sandbox with a live preview and exports it to GitHub. It is live at codenaya.tech.",
+  "I'm Anupam Das, a software and AI engineer in New Delhi, India. I'm an **AI and LLM Intern at PlanCover** and a final-year B.Tech student at BPIT, where I expect to graduate in August 2027. At PlanCover, I build claims extraction and retrieval-augmented AI systems for production.",
+  "**Codenaya** is my own product, an open-source AI app builder with 500+ registered users. Its coding agent writes full-stack apps, verifies them in a cloud sandbox and opens a live preview.",
   "**xflow** is the systems side: a native Rust dictation daemon for macOS and Linux that idles at 3 MiB of memory and returns text a median 255 ms after you stop speaking. The benchmarks are published in the repo.",
 ];
 
@@ -135,20 +134,20 @@ export type Experience = {
   links?: { label: string; href: string }[];
 };
 
-/** From the owner's resume (September 2026), newest first; community entries last. */
+/** From the owner's resume (December 2026), newest first; community entries last. */
 export const experience: Experience[] = [
   {
     org: "PlanCover",
-    role: "AI/LLM Intern",
+    role: "AI and LLM Intern",
     kind: "work",
     location: "Gurugram",
     start: "2026-09",
     end: null,
-    summary: "Building the production AI assistant of an insurance broker.",
+    summary: "Built a production claims-extraction platform and shipped a retrieval-augmented insurance assistant.",
     highlights: [
-      "Deployed a production AI insurance assistant: retrieval over policy documents and SOPs plus authenticated LLM tool-calling across four data domains (policies, claims, benefits and employees), in Python with FastAPI, LangGraph, Pinecone and OpenRouter.",
-      "Engineered grounded answers over two execution paths, vector retrieval and live REST APIs, with role-based access control, real-time streaming and source citations.",
-      "Built observability across three stages, retrieval, model generation and tool calls, using Langfuse, Sentry and Docker.",
+      "Built claims extraction in Python, FastAPI and PostgreSQL with a Next.js reviewer portal. A hybrid rules-and-LLM pipeline reached 96.0% field accuracy across 126 held-out claims files and 81% on unseen layouts. On that evaluation, 31% of files auto-approved with no incorrect fields.",
+      "Built a shared AI gateway that masks personal data before model calls and blocks requests when masking fails. Added accuracy regression checks and load-tested the API at about 50 files per minute per server.",
+      "Shipped an insurance assistant with LangGraph, 14 tools, Pinecone retrieval, member API integrations and cited answers. After evaluation-driven fixes, hallucinated answers dropped from 7 to 0 and correct answers rose from 5 to 24 on the same 29-question set.",
       "Found and responsibly disclosed an authentication vulnerability in the first week.",
     ],
   },
@@ -162,8 +161,8 @@ export const experience: Experience[] = [
     url: "https://dasguptamaitiassociates.com/",
     summary: "Delivered the firm's production web platform and the pipeline that releases it.",
     highlights: [
-      "Delivered a production MERN platform with a user base of 100+: JWT authentication with bcrypt hashing and role-based access, Zoho Mail over OAuth 2.0, Cloudinary media, multi-collection search, and SEO with XML sitemaps.",
-      "Automated releases with a one-click cPanel build pipeline; configured SSL and DNS (MX, SPF, DKIM) and migrated PDF data with pdf-parse.",
+      "Gathered requirements directly from the business team and deployed a production MERN platform with a user base of 100+, using JWT, role-based access control and OAuth 2.0.",
+      "Automated releases with a one-click cPanel deployment script and maintained 99%+ uptime.",
       "Optimized the Yashoda Bhawan web system with a role-based admin dashboard and a restructured database schema, cutting query response time by 40% on shared hosting.",
     ],
     links: [{ label: "Yashoda Bhawan", href: "https://yashodabhawan.in/" }],
@@ -250,8 +249,8 @@ export type Project = {
   free: boolean;
   /** Meta line above the name. */
   category?: string;
-  /** Whose work it is, from the repository's own numbers. */
-  authorship?: string;
+  /** Verified default-branch snapshot for when the GitHub API is unavailable. */
+  commits?: { sha: string; total: number; authored: number };
   /**
    * OWNER CLIP SLOT. A screen recording made by the owner: WebM in /public,
    * a poster still in src/assets/projects, and a one-line caption. While it is
@@ -288,17 +287,14 @@ export type Benchmarks = {
   source: { label: string; href: string };
 };
 
-/**
- * Project entries: add fields or entries, never reorder. Every number here was
- * checked against the repositories and GitHub on 2026-11-16.
- */
+/** Project entries in display order, based on the public repositories and owner's resume. */
 export const projects: Project[] = [
   {
     slug: "codenaya",
     name: "Codenaya",
     tagline: "Describe the app you want in plain English; Codenaya writes it, runs it in your browser and hands you the code.",
     description:
-      "A browser IDE with a coding agent built in. The agent writes the project file by file, runs it with a live preview and a terminal, and exports it to a new GitHub repo or a ZIP. Use 15 hosted models, or any model through your own API key.",
+      "An open-source AI app builder and browser IDE. The coding agent writes full-stack apps, checks the build in a cloud sandbox and opens a live preview. Edit the code in the browser, publish it, or export it to GitHub or a ZIP.",
     status: "stable",
     statusLabel: "Live",
     featured: true,
@@ -314,12 +310,13 @@ export const projects: Project[] = [
       "Clerk",
       "Inngest AgentKit",
       "E2B",
+      "MCP",
       "Sentry",
       "Playwright",
       "Vitest",
     ],
     started: "2026-02",
-    updated: "2026-11-16",
+    updated: "2026-11-21",
     screenshots: [
       {
         src: codenayaIde,
@@ -331,17 +328,17 @@ export const projects: Project[] = [
       "Live preview in a cloud sandbox with boot steps, a terminal and a device toggle.",
       "Bring your own key: API keys are sealed with AES-256-GCM envelope encryption and never enter run history.",
       "CodeMirror 6 editor with ghost-text suggestions, quick edit, checkpoints and restore, and GitHub import and export.",
-      "Engineering process: 14 architecture decision records, CI, 346 unit test files and 93 Playwright end-to-end specs.",
+      "Swarm mode delegates work to parallel agents with separate file ownership and a shared integration build.",
+      "An evaluation harness compares Claude, GPT and Gemini on real builds using deterministic checks and visual review.",
     ],
     metrics: [
-      { label: "Merged pull requests", value: "546", note: "516 of them his" },
-      { label: "Unit test files", value: "346" },
-      { label: "End-to-end specs", value: "93" },
-      { label: "Decision records", value: "14" },
-      { label: "Models", value: "Unlimited", note: "15 hosted, any with your own key" },
+      { label: "Registered users", value: "500+" },
+      { label: "Unit tests", value: "3,800+" },
+      { label: "MCP integrations", value: "100+" },
+      { label: "Agent tools", value: "17" },
       { label: "Projects built", value: "100+" },
+      { label: "Models", value: "Unlimited", note: "Bring your own key" },
     ],
-    metricsSource: { label: "Counts from the public repository, 2026-11-16", href: "https://github.com/itsmrad/codenaya" },
     links: [
       { label: "codenaya.tech", href: "https://codenaya.tech" },
       { label: "Source", href: "https://github.com/itsmrad/codenaya" },
@@ -350,7 +347,7 @@ export const projects: Project[] = [
     schema: "WebApplication",
     free: true,
     category: "AI browser IDE",
-    authorship: "His product: 1,367 of its 1,442 commits are his.",
+    commits: { sha: "eaff23dbaaaa82b601acc1f2e2c850fc13dc41fd", total: 1626, authored: 1551 },
     // OWNER CLIP SLOT: clip: { src: "/clips/codenaya-session.webm", poster: <import>, caption: "…" },
     layers: [
       { layer: "Interface", tools: "Next.js 16, React 19, Tailwind CSS 4, shadcn/ui, CodeMirror 6" },
@@ -392,7 +389,8 @@ export const projects: Project[] = [
       "Two runtimes for the generated app: WebContainer in the browser and E2B cloud sandboxes, with a live preview and a terminal.",
       "Two-tier access control: Clerk sign-in with a per-project ownership check for people, and a shared internal key on all 38 mutations that background jobs call.",
       "Bring your own key for OpenRouter, OpenAI, Anthropic, Groq or any OpenAI-compatible endpoint.",
-      "Engineering process: 14 architecture decision records, CI, unit and end-to-end tests.",
+      "Swarm mode gives parallel agents distinct file paths and verifies the combined build.",
+      "An evaluation harness compares Claude, GPT and Gemini on real builds using deterministic checks and visual review.",
     ],
   },
   {
@@ -452,7 +450,7 @@ export const projects: Project[] = [
     version: "0.2.1-beta",
     free: true,
     category: "Native dictation daemon",
-    authorship: "Sole author: all 496 commits are his.",
+    commits: { sha: "d11ae51a1d9cf3314839152b727ca7ee29e775c4", total: 496, authored: 496 },
     // OWNER CLIP SLOT: clip: { src: "/clips/xflow-dictation.webm", poster: <import>, caption: "…" },
     figure: {
       caption:
@@ -535,6 +533,7 @@ export const projects: Project[] = [
     built: [
       "Ten cloud speech providers plus local whisper.cpp servers behind one interface.",
       "A CLI and a terminal UI for setup, history search and export, the dictionary and snippets.",
+      "In evaluations, context-aware vocabulary hints improved developer-term recall from 44% to 73%. Output guardrails improved cleanup rule compliance from 87.2% to 99.7%.",
       "A macOS recording pill drawn with Core Animation in its own helper process, so the daemon never loads AppKit.",
       "Release engineering: CI-gated tagged releases, a checksum-verifying installer, .deb and .rpm packages for amd64 and arm64, an Arch PKGBUILD, a Nix flake, a signed macOS package and a Homebrew tap.",
       "A Rust workspace of four crates with about 1,000 tests.",
@@ -546,9 +545,9 @@ export const projects: Project[] = [
 export const building = [
   {
     name: "larpcc",
-    line: "A Rust CLI that keeps separate Claude Code and Codex profile directories from colliding.",
+    line: "A Rust CLI for managing named Claude Code and Codex profiles with separate state directories.",
     repo: "https://github.com/itsmrad/larpcc",
-    updated: "2026-11-14",
+    updated: "2026-11-30",
   },
   {
     name: "vidura",
@@ -560,20 +559,20 @@ export const building = [
 
 /** Numbered stack rows: the resume's skill groups, plus Rust (xflow and larpcc are written in it). */
 export const stack = [
-  { label: "Languages", items: ["Rust", "TypeScript", "JavaScript", "Python", "C/C++", "SQL", "HTML", "CSS"] },
+  { label: "Languages", items: ["Rust", "TypeScript", "JavaScript", "Python", "C/C++", "SQL", "Bash"] },
   {
     label: "Backend & APIs",
-    items: ["Node.js", "Express.js", "FastAPI", "REST APIs", "JWT", "OAuth 2.0", "RBAC", "Authentication & Authorization"],
+    items: ["Node.js", "Express.js", "FastAPI", "Django", "REST APIs", "JWT", "OAuth 2.0", "RBAC", "Authentication & Authorization"],
   },
-  { label: "Frontend", items: ["React.js", "Next.js", "Tailwind CSS", "Material-UI", "shadcn/ui"] },
-  { label: "Databases & Data", items: ["PostgreSQL", "MongoDB", "Convex", "Pinecone", "Vector Databases"] },
+  { label: "Frontend", items: ["React.js", "Next.js", "Tailwind CSS", "shadcn/ui", "React Native (Expo)"] },
+  { label: "Databases & Data", items: ["PostgreSQL", "MongoDB", "SQLite", "Convex", "Pinecone", "Vector Databases"] },
   {
     label: "AI/LLM",
-    items: ["Agentic AI", "RAG Systems", "LangChain", "LangGraph", "LLM Tool Calling", "OpenRouter", "Vercel AI SDK", "Langfuse"],
+    items: ["Agentic AI", "RAG Systems", "LangChain", "LangGraph", "LLM Tool Calling", "OpenRouter", "Vercel AI SDK", "Langfuse", "MCP", "LLM Evals", "Guardrails", "Whisper"],
   },
   {
     label: "Engineering",
-    items: ["System Design", "Data Structures & Algorithms", "CI/CD", "Docker", "Git", "GitHub", "Sentry", "Postman", "Figma"],
+    items: ["System Design", "Data Structures & Algorithms", "CI/CD", "Docker", "Git", "GitHub Actions", "AWS", "Linux", "Vercel", "Playwright", "Figma"],
   },
   {
     label: "Libraries & Platforms",

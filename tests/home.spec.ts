@@ -31,7 +31,7 @@ test.describe("hero", () => {
     expect((await portrait.locator("xpath=ancestor::div[3]").boundingBox())?.width).toBe(96);
     // The rotation names both products and never repeats the role, which the first fact row states.
     await expect(page.locator("#top h1 + ul li")).toHaveText(["Building Codenaya", "Building xflow in Rust", "Final-year B.Tech at BPIT"]);
-    await expect(page.locator("#top ul").last().locator("li").first()).toContainText("AI/LLM Intern at PlanCover");
+    await expect(page.locator("#top ul").last().locator("li").first()).toContainText("AI and LLM Intern at PlanCover");
     expect(errors).toEqual([]);
   });
 
@@ -238,7 +238,7 @@ test.describe("experience", () => {
     expect(await roles.locator("details").evaluateAll((all) => all.map((details) => (details as HTMLDetailsElement).open))).toEqual([true, false, false]);
 
     const plancover = roles.first();
-    await expect(plancover).toContainText("AI/LLM Intern");
+    await expect(plancover).toContainText("AI and LLM Intern");
     await expect(plancover.locator("time")).toHaveAttribute("datetime", "2026-09");
     await expect(plancover.locator("summary")).toContainText("present");
     // Named, never linked; the security finding is one line with no detail of the attack.
@@ -345,7 +345,7 @@ test.describe("stack, education, contact", () => {
     await expect(education).toContainText("B.Tech in Information Technology");
     await expect(education.locator("time")).toHaveText(["Aug 2023", "Aug 2027"]);
     await expect(education).toContainText("Final year");
-    await expect(education.locator("ul").last().locator("li")).toHaveText([/national-level hackathons/, /^150\+ data structures and algorithms problems/]);
+    await expect(education.locator("ul").last().locator("li")).toHaveText(["Finalist at a national-level hackathon."]);
   });
 
   test("contact shows the email, the booking and resume actions and the socials, and never a phone", async ({ page }) => {

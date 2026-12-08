@@ -22,19 +22,19 @@ export const faq: Question[] = [
     id: "who",
     question: "Who is Anupam Das?",
     answer:
-      "Anupam Das is a software engineer and AI/LLM engineer based in New Delhi, India. He is an AI/LLM Intern at PlanCover and a final-year B.Tech student in Information Technology at Bhagwan Parshuram Institute of Technology (BPIT).",
+      "Anupam Das is a software engineer and AI/LLM engineer based in New Delhi, India. He is an AI and LLM Intern at PlanCover and a final-year B.Tech student in Information Technology at Bhagwan Parshuram Institute of Technology (BPIT).",
   },
   {
     id: "builds",
     question: "What does Anupam build?",
     answer:
-      "Anupam builds AI products and fast native developer tools end to end, from the interface and backend to the release pipeline. His work includes a production AI insurance assistant at PlanCover, Codenaya and its coding agent, and xflow, a native tool written in Rust.",
+      "Anupam builds AI products and fast native developer tools end to end, from the interface and backend to the release pipeline. His work includes claims extraction and a retrieval-augmented insurance assistant at PlanCover, Codenaya and its coding agent, and xflow, a native tool written in Rust.",
   },
   {
     id: "codenaya",
     question: "What is Codenaya?",
     answer:
-      "Codenaya is Anupam's own product, live at codenaya.tech: a browser IDE with a built-in coding agent that writes an app file by file, runs it with a live preview and a terminal, and exports it to GitHub or a ZIP. He started it in February 2026 and authored 1,367 of its 1,442 commits.",
+      "Codenaya is Anupam's open-source AI app builder, with 500+ registered users at codenaya.tech. Its coding agent writes full-stack apps, checks the build in a cloud sandbox and opens a live preview.",
   },
   {
     id: "xflow",
@@ -52,7 +52,7 @@ export const faq: Question[] = [
     id: "experience",
     question: "Where has Anupam worked?",
     answer:
-      "Anupam has been an AI/LLM Intern at PlanCover in Gurugram since September 2026. Before that he was an AI Full-Stack Developer & Automation Systems Associate at Dasgupta Maiti & Associates in Kolkata (June to July 2026) and a Full Spectrum Product Engineering Intern at Syuniqe in Faridabad (June to August 2025).",
+      "Anupam has been an AI and LLM Intern at PlanCover in Gurugram since September 2026. Before that he was an AI Full-Stack Developer & Automation Systems Associate at Dasgupta Maiti & Associates in Kolkata (June to July 2026) and a Full Spectrum Product Engineering Intern at Syuniqe in Faridabad (June to August 2025).",
   },
   {
     id: "location",

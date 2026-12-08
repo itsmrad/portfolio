@@ -1,6 +1,7 @@
 import { faq } from "@/content/faq";
 import { achievements } from "@/content/home";
 import { about, building, education, experience, projects, seo, site, socials, stack } from "@/content/site";
+import { commitLabel, projectCommits } from "@/lib/github";
 import { resumePdf } from "@/lib/resume";
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -27,8 +28,9 @@ const list = (items: readonly string[]) => items.map((item) => `- ${item}`).join
 const section = (title: string, id: string) => `## [${title}](${site.url}/#${id})`;
 
 /** The whole page as Markdown: served at /index.md and /llms-full.txt for agents. */
-export function pageMarkdown() {
+export async function pageMarkdown() {
   const resume = resumePdf();
+  const counts = await Promise.all(projects.map(projectCommits));
   const blocks = [
     // R20: the title names him in full, then About's first sentence and the first
     // question do, exactly as on the page; everywhere else he is Anupam.
@@ -51,10 +53,12 @@ export function pageMarkdown() {
         .join("\n\n"),
     ),
     section("Selected work", "work"),
-    ...projects.map((project) =>
-      [
+    ...projects.map((project, index) => {
+      const commits = counts[index];
+      return [
         `### [${project.name}](${site.url}/#${project.slug}): ${project.tagline}`,
-        `Status: ${project.statusLabel}. Started ${formatMonth(project.started)}.${project.authorship ? ` ${project.authorship}` : ""}`,
+        `Status: ${project.statusLabel}. Started ${formatMonth(project.started)}.`,
+        commits && `[${commitLabel(commits)}](${project.repo}/commits/${commits.sha})`,
         project.description,
         list(project.highlights),
         list(project.metrics.map((m) => `${m.label}: ${m.value}${m.note ? ` (${m.note})` : ""}`)),
@@ -63,8 +67,8 @@ export function pageMarkdown() {
         list(project.links.map((link) => `[${link.label}](${link.href})`)),
       ]
         .filter(Boolean)
-        .join("\n\n"),
-    ),
+        .join("\n\n");
+    }),
     section("Currently building", "building"),
     list(building.map((item) => `[${item.name}](${item.repo}): ${item.line}`)),
     section("Stack", "stack"),

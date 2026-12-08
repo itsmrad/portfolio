@@ -181,7 +181,7 @@ test.describe("agent files", () => {
     for (const id of new Set(fragments)) expect(await page.locator(`[id="${id}"]`).count(), `#${id}`).toBe(1);
   });
 
-  test("llms-full.txt and index.md are the whole page, canonical to it", async ({ request }) => {
+  test("llms-full.txt and index.md are the whole page, canonical to it", async ({ page, request }) => {
     const full = await request.get("/llms-full.txt");
     const markdown = await request.get("/index.md");
     expect(full.headers()["content-type"]).toBe("text/plain; charset=utf-8");
@@ -192,6 +192,19 @@ test.describe("agent files", () => {
       expect(text, heading).toMatch(new RegExp(`^## \\[${heading}\\]\\(${SITE_URL.replaceAll(".", "\\.")}/#`, "m"));
     expect(text).toContain("Last updated: ");
     expect(text).toContain("### What is xflow?");
+
+    await page.goto("/");
+    for (const slug of ["codenaya", "xflow"]) {
+      const byline = page.locator(`#${slug} [data-commit-author]`);
+      const author = Number(await byline.getAttribute("data-commit-author"));
+      const total = Number(await byline.getAttribute("data-commit-total"));
+      const href = await byline.locator("a").getAttribute("href");
+      expect(href).toMatch(new RegExp(`^https://github.com/itsmrad/${slug}/commits/[a-f0-9]{40}$`));
+      expect(total).toBeGreaterThan(0);
+      expect(text).toContain(
+        `[${author.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} commits by Anupam on the default branch](${href})`,
+      );
+    }
   });
 });
 

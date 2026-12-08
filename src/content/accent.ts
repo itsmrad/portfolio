@@ -8,7 +8,7 @@
 export const projectAccents: Record<string, { phrase: string; metrics: string[] }> = {
   codenaya: {
     phrase: "Codenaya writes it, runs it in your browser and hands you the code",
-    metrics: ["Merged pull requests", "Projects built"],
+    metrics: ["Registered users", "Projects built"],
   },
   xflow: {
     phrase: "xflow types what you said into whatever app you are using",

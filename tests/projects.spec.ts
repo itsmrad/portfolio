@@ -26,7 +26,7 @@ for (const theme of THEMES) {
           await expect(article.locator("h3")).toHaveCount(1);
           await expect(article.locator("dl").first().locator("dt")).toHaveCount(6);
           // Whose work it is, said plainly, with the repository's own count.
-          await expect(article).toContainText(/commits are his/);
+          await expect(article.locator("[data-commit-author] a")).toHaveText(/commits by Anupam on the default branch/);
           await expect(article.getByRole("heading", { level: 4, name: /Engineering decisions/ })).toBeVisible();
           await expect(article.locator("h5")).toHaveCount(3);
           // Every screenshot reserves its box and waits for the scroll.

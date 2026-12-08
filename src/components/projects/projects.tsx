@@ -11,6 +11,7 @@
  */
 import { projectAccents } from "@/content/accent";
 import { projects, type Project } from "@/content/site";
+import { commitLabel, projectCommits } from "@/lib/github";
 import { formatMonth } from "@/lib/markdown";
 import { ExternalLink } from "@/components/layout/external-link";
 import { Section, SectionHeader } from "@/components/layout/section";
@@ -33,7 +34,8 @@ export function Projects() {
   );
 }
 
-function ProjectArticle({ project }: { project: Project }) {
+async function ProjectArticle({ project }: { project: Project }) {
+  const commits = await projectCommits(project);
   // The printed page keeps the summary, ownership, numbers and links (5 sheets in all); parts are screen-only.
   const parts: [string, React.ReactNode][] = [];
   if (project.clip || project.figure)
@@ -74,7 +76,11 @@ function ProjectArticle({ project }: { project: Project }) {
         <Highlight text={project.tagline} marks={accent ? [accent.phrase] : []} />
       </p>
       <p className={s.description}>{project.description}</p>
-      {project.authorship && <p className={s.byline}>{project.authorship}</p>}
+      {commits && (
+        <p className={s.byline} data-commit-author={commits.authored} data-commit-total={commits.total}>
+          <ExternalLink href={`${project.repo}/commits/${commits.sha}`}>{commitLabel(commits)}</ExternalLink>
+        </p>
+      )}
 
       <dl className={s.metrics}>
         {project.metrics.map((metric) => (

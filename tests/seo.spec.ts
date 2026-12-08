@@ -91,7 +91,7 @@ test("JSON-LD is one linked graph with no dangling references", async ({ request
   // Named with the role held, with no link to the company or its repositories.
   expect(person.worksFor).toEqual({
     "@type": "EmployeeRole",
-    roleName: "AI/LLM Intern",
+    roleName: "AI and LLM Intern",
     startDate: "2026-09",
     worksFor: { "@type": "Organization", name: "PlanCover" },
   });

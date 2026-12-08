@@ -30,6 +30,10 @@ function find({ in: id, text }: Anchor) {
   return hit;
 }
 
+function commitReading(id: string) {
+  return document.querySelector<HTMLElement>(`#${id} [data-commit-author]`);
+}
+
 function Note({ item, top }: { item: Extract<Item, { kind: "note" }>; top: number }) {
   return (
     <p data-life data-reveal className={`${margin.note} ${styles.item}`} style={{ top }}>
@@ -57,7 +61,7 @@ function Note({ item, top }: { item: Extract<Item, { kind: "note" }>; top: numbe
  * fallback. One small path, run only while the reading is near the viewport, behaves the same everywhere.
  */
 const RANGE = [0.1, 0.4] as const;
-function Ratio({ item, top }: { item: Extract<Item, { kind: "ratio" }>; top: number }) {
+function Ratio({ item, top, value, total }: { item: Extract<Item, { kind: "ratio" }>; top: number; value: number; total: number }) {
   const element = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     const reading = element.current!;
@@ -79,10 +83,10 @@ function Ratio({ item, top }: { item: Extract<Item, { kind: "ratio" }>; top: num
       const at = progress();
       // The fill and the count follow the scroll both ways; written only when the count changes.
       const share = Math.min(1, Math.max(0, at));
-      const n = Math.round(share * item.value);
+      const n = Math.round(share * value);
       if (n !== shown) {
         shown = n;
-        reading.style.setProperty("--fill", String((share * item.value) / item.of));
+        reading.style.setProperty("--fill", String((share * value) / total));
         reading.style.setProperty("--n", String(n));
       }
       if (!landed && at >= 1) {
@@ -93,7 +97,7 @@ function Ratio({ item, top }: { item: Extract<Item, { kind: "ratio" }>; top: num
         reading.setAttribute("data-hit", "");
         reading.dataset.hits = String(++hits);
         const box = reading.getBoundingClientRect();
-        play("pop", { x: box.left + box.width * (item.value / item.of) });
+        play("pop", { x: box.left + box.width * (value / total) });
       } else if (landed && at <= 0.2) {
         // Scrolled well back: the next arrival counts again (a small jiggle at the end does not).
         landed = false;
@@ -114,17 +118,17 @@ function Ratio({ item, top }: { item: Extract<Item, { kind: "ratio" }>; top: num
       observer.disconnect();
       removeEventListener("scroll", onScroll);
     };
-  }, [item.value, item.of]);
+  }, [value, total]);
   return (
     <p
       ref={element}
       data-life
-      data-ratio={item.value}
+      data-ratio={item.in}
       className={`${styles.ratio} ${styles.item}`}
-      style={{ top, "--p": item.value / item.of, "--v": item.value } as CSSProperties}
+      style={{ top, "--p": value / total, "--v": value } as CSSProperties}
     >
       <span className="block tabular-nums text-foreground">
-        <span className={styles.count}>{item.value}</span> / {item.of}
+        <span className={styles.count}>{value}</span> / {total}
       </span>
       {item.label}
       <i className={styles.strike} aria-hidden />
@@ -258,7 +262,7 @@ function Toy({ item, top }: { item: Extract<Item, { kind: "toy" }>; top: number 
 export function Life({ side }: { side: "left" | "right" }) {
   const root = useRef<HTMLDivElement>(null);
   const items = playful.life.filter((item) => item.side === side);
-  const [tops, setTops] = useState<(number | number[] | null)[]>([]);
+  const [tops, setTops] = useState<(number | number[] | { y: number; value: number; total: number } | null)[]>([]);
 
   useEffect(() => {
     const host = root.current!.parentElement!;
@@ -275,6 +279,14 @@ export function Life({ side }: { side: "left" | "right" }) {
       const y = (element: Element) => Math.round(element.getBoundingClientRect().top - origin);
       // Beside the anchor, stepped clear of any ruled line: a note's words, a reading, a toy, each callout.
       const next = items.map((item) => {
+        if (item.kind === "ratio") {
+          const reading = commitReading(item.in);
+          return reading && {
+            y: clear(y(reading), 64, lines),
+            value: Number(reading.dataset.commitAuthor),
+            total: Number(reading.dataset.commitTotal),
+          };
+        }
         const element = find(item as Anchor);
         if (!element) return null;
         if (item.kind === "balloons") return [...element.parentElement!.children].map((li) => clear(y(li), 20, lines));
@@ -317,8 +329,9 @@ export function Life({ side }: { side: "left" | "right" }) {
               {n + 1}
             </span>
           ));
+        if (typeof top === "object")
+          return item.kind === "ratio" && <Ratio key={i} item={item} top={top.y} value={top.value} total={top.total} />;
         if (item.kind === "note") return <Note key={i} item={item} top={top} />;
-        if (item.kind === "ratio") return <Ratio key={i} item={item} top={top} />;
         if (item.kind === "toy") return <Toy key={i} item={item} top={top} />;
         return null;
       })}

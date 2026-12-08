@@ -117,20 +117,28 @@ test.describe("the padlock", () => {
 test.describe("the commit readings", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
+  const counts = async (page: Page, slug: string) => {
+    const byline = page.locator(`#${slug} [data-commit-author]`);
+    return {
+      value: Number(await byline.getAttribute("data-commit-author")),
+      of: Number(await byline.getAttribute("data-commit-total")),
+    };
+  };
+
   /** Scroll so the reading is `q` of the way through its loading range (0 starts filling, 1 lands on the value). */
-  const at = async (page: Page, value: number, q: number) => {
+  const at = async (page: Page, slug: string, q: number) => {
     await page.evaluate(
-      ({ value, q }) => {
-        const reading = document.querySelector(`[data-ratio="${value}"]`)!;
+      ({ slug, q }) => {
+        const reading = document.querySelector(`[data-ratio="${slug}"]`)!;
         const box = reading.getBoundingClientRect();
         const cover = innerHeight + box.height;
         // Instantly: the page scrolls smoothly, and a test must not read the reading halfway through a scroll.
         scrollTo({ top: box.top + scrollY - innerHeight + (0.1 + 0.3 * q) * cover, behavior: "instant" });
       },
-      { value, q },
+      { slug, q },
     );
     await page.waitForTimeout(250);
-    const reading = page.locator(`[data-ratio="${value}"]`);
+    const reading = page.locator(`[data-ratio="${slug}"]`);
     return {
       n: Number(await reading.evaluate((element) => getComputedStyle(element).getPropertyValue("--n"))),
       hit: await reading.getAttribute("data-hit"),
@@ -138,32 +146,32 @@ test.describe("the commit readings", () => {
     };
   };
 
-  for (const [value, of] of [
-    [1367, 1442],
-    [496, 496],
-  ] as const) {
-    test(`${value} / ${of}: fills and counts with the scroll, strikes once per arrival, and runs back`, async ({ page }) => {
+  for (const slug of ["codenaya", "xflow"]) {
+    test(`${slug}: fills and counts with the scroll, strikes once per arrival, and runs back`, async ({ page }) => {
       await wake(page);
-      await page.locator(`[data-ratio="${value}"]`).waitFor({ state: "attached" });
+      const { value, of } = await counts(page, slug);
+      expect(value).toBeGreaterThan(0);
+      expect(of).toBeGreaterThanOrEqual(value);
+      await page.locator(`[data-ratio="${slug}"]`).waitFor({ state: "attached" });
       // From well above its range (so it is armed), counting hits from here.
-      const { hits: base } = await at(page, value, -0.5);
-      expect((await at(page, value, -0.3)).n).toBe(0);
-      const half = await at(page, value, 0.5);
+      const { hits: base } = await at(page, slug, -0.5);
+      expect((await at(page, slug, -0.3)).n).toBe(0);
+      const half = await at(page, slug, 0.5);
       expect(half.n).toBeGreaterThan(value * 0.3);
       expect(half.n).toBeLessThan(value * 0.7);
       expect(half.hit).toBeNull();
-      const landed = await at(page, value, 1.2);
+      const landed = await at(page, slug, 1.2);
       expect(landed.n).toBe(value);
       expect(landed.hit).toBe("");
       expect(landed.hits).toBe(base + 1);
       // A small jiggle at the end is not a new arrival.
-      await at(page, value, 0.9);
-      expect((await at(page, value, 1.1)).hits).toBe(base + 1);
+      await at(page, slug, 0.9);
+      expect((await at(page, slug, 1.1)).hits).toBe(base + 1);
       // Back up the page: it empties and re-arms; down again: a second hit.
-      const back = await at(page, value, 0.1);
+      const back = await at(page, slug, 0.1);
       expect(back.hit).toBeNull();
       expect(back.n).toBeLessThan(value * 0.2);
-      expect((await at(page, value, 1.2)).hits).toBe(base + 2);
+      expect((await at(page, slug, 1.2)).hits).toBe(base + 2);
     });
   }
 
@@ -174,22 +182,23 @@ test.describe("the commit readings", () => {
       CSS.supports = ((...args: [string, string?]) => (/timeline|view\(/.test(args.join(" ")) ? false : supports(...(args as [string])))) as typeof CSS.supports;
     });
     await wake(page);
-    await page.locator('[data-ratio="1367"]').waitFor({ state: "attached" });
+    await page.locator('[data-ratio="codenaya"]').waitFor({ state: "attached" });
+    const { value } = await counts(page, "codenaya");
     expect(await page.evaluate(() => CSS.supports("animation-timeline: view()"))).toBe(false);
-    const { hits: base } = await at(page, 1367, -0.5);
-    expect((await at(page, 1367, -0.3)).n).toBe(0);
-    const half = await at(page, 1367, 0.5);
-    expect(half.n).toBeGreaterThan(1367 * 0.3);
-    expect(half.n).toBeLessThan(1367 * 0.7);
-    const landed = await at(page, 1367, 1.2);
-    expect(landed).toMatchObject({ n: 1367, hit: "", hits: base + 1 });
+    const { hits: base } = await at(page, "codenaya", -0.5);
+    expect((await at(page, "codenaya", -0.3)).n).toBe(0);
+    const half = await at(page, "codenaya", 0.5);
+    expect(half.n).toBeGreaterThan(value * 0.3);
+    expect(half.n).toBeLessThan(value * 0.7);
+    const landed = await at(page, "codenaya", 1.2);
+    expect(landed).toMatchObject({ n: value, hit: "", hits: base + 1 });
   });
 
-  test("rests with the bar and its tick at 1367 of 1442, not at the end of the scale", async ({ page }) => {
+  test("rests with the bar and its tick at the current share of commits", async ({ page }) => {
     await wake(page);
-    const reading = page.locator('[data-ratio="1367"]');
+    const reading = page.locator('[data-ratio="codenaya"]');
     await reading.waitFor({ state: "attached" });
-    await at(page, 1367, 1.3);
+    await at(page, "codenaya", 1.3);
     const geometry = await reading.evaluate((element) => {
       const width = element.clientWidth;
       // The first background layer is the bar: its width, as a share of the scale (computed as a percentage or px).
@@ -198,18 +207,20 @@ test.describe("the commit readings", () => {
       const tick = element.querySelector("i")!;
       return { fill, tick: (tick.offsetLeft + tick.offsetWidth / 2) / width };
     });
-    expect(geometry.fill).toBeCloseTo(1367 / 1442, 2);
-    expect(geometry.tick).toBeCloseTo(1367 / 1442, 2);
+    const { value, of } = await counts(page, "codenaya");
+    expect(geometry.fill).toBeCloseTo(value / of, 2);
+    expect(geometry.tick).toBeCloseTo(value / of, 2);
   });
 
   test.describe("reduced motion", () => {
     test.use({ reducedMotion: "reduce" });
     test("stays a still reading with its numbers", async ({ page }) => {
       await wake(page);
-      const reading = page.locator('[data-ratio="1367"]');
+      const reading = page.locator('[data-ratio="codenaya"]');
       await reading.scrollIntoViewIfNeeded();
       await expect(reading).not.toHaveAttribute("data-reading");
-      await expect(reading).toContainText("1367 / 1442");
+      const { value, of } = await counts(page, "codenaya");
+      await expect(reading).toContainText(`${value} / ${of}`);
     });
   });
 });
